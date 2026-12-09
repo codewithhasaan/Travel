@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safar Travel Agency - Trip Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <span class="brand">Safar Travel Agency</span>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="planner.html" aria-current="page">Trip Planner</a></li>
+          <li><a href="registration.html">Booking Inquiry</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Trip Planner</h1>
+    <p class="muted" id="rules-note"></p>
+
+    <p class="message" id="status-message" role="status" aria-live="polite"></p>
+
+    <section class="card" aria-labelledby="catalogue-heading">
+      <h2 id="catalogue-heading">Available tours</h2>
+      <div class="toolbar">
+        <div class="field">
+          <label for="search-input">Search by tour name</label>
+          <input type="text" id="search-input" name="search" placeholder="e.g. hunza">
+        </div>
+        <div class="field">
+          <label for="category-filter">Category</label>
+          <select id="category-filter" name="category">
+            <option value="all">All categories</option>
+          </select>
+        </div>
+        <button type="button" class="secondary" id="reset-filters">Show full list</button>
+      </div>
+      <p class="muted" id="result-count"></p>
+      <div class="table-wrap">
+        <table id="catalogue-table">
+          <caption class="muted">Choose the number of travellers, then press Add to plan.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tour</th>
+              <th scope="col">Category</th>
+              <th scope="col" class="num">Price per person (PKR)</th>
+              <th scope="col" class="num">Max travellers</th>
+              <th scope="col">Travellers</th>
+              <th scope="col"><span class="visually-label">Action</span></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="empty-state hidden" id="no-results">No tours match your search. Try a different word or press "Show full list".</p>
+    </section>
+
+    <section class="card" aria-labelledby="plan-heading">
+      <h2 id="plan-heading">Your trip plan</h2>
+      <p class="empty-state" id="plan-empty">Your plan is empty. Add a tour above.</p>
+      <div class="table-wrap hidden" id="plan-wrap">
+        <table id="plan-table">
+          <thead>
+            <tr>
+              <th scope="col">Tour</th>
+              <th scope="col" class="num">Price per person</th>
+              <th scope="col">Travellers</th>
+              <th scope="col" class="num">Cost</th>
+              <th scope="col"><span class="visually-label">Action</span></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p><button type="button" class="danger" id="clear-plan">Clear plan</button></p>
+    </section>
+
+    <section class="card" aria-labelledby="quote-heading">
+      <h2 id="quote-heading">Quotation</h2>
+      <dl class="quote-list">
+        <dt>Distinct tours</dt>
+        <dd id="quote-distinct">0</dd>
+        <dt>Subtotal</dt>
+        <dd id="quote-subtotal">PKR 0.00</dd>
+        <dt id="discount-label">Discount</dt>
+        <dd id="quote-discount">PKR 0.00</dd>
+        <dt>Service charge</dt>
+        <dd id="quote-service">PKR 0.00</dd>
+        <dt class="total-label">Final total</dt>
+        <dd class="total-value" id="quote-total">PKR 0.00</dd>
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="budget-heading">
+      <h2 id="budget-heading">Budget check</h2>
+      <form id="budget-form" class="inline-form" novalidate>
+        <div class="field">
+          <label for="budget-input">Your budget (PKR)</label>
+          <input type="text" id="budget-input" name="budget" inputmode="decimal" autocomplete="off">
+        </div>
+        <button type="submit">Check budget</button>
+      </form>
+      <p class="budget-result hidden" id="budget-result" role="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Safar Travel Agency - sample project for Web Technologies, Assignment 3.</div>
+  </footer>
+
+  <!-- data.js first (provides "services"), then planner.js which needs the elements above -->
+  <script src="data.js"></script>
+  <script src="planner.js"></script>
+</body>
+</html>

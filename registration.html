@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safar Travel Agency - Booking Inquiry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <span class="brand">Safar Travel Agency</span>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="planner.html">Trip Planner</a></li>
+          <li><a href="registration.html" aria-current="page">Booking Inquiry</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Booking Inquiry</h1>
+    <p class="muted">Use dummy details for this demonstration. Nothing is sent anywhere.</p>
+
+    <form id="inquiry-form" class="card" novalidate>
+      <fieldset>
+        <legend>Traveller details</legend>
+
+        <div class="field">
+          <label for="full-name">Lead traveller name</label>
+          <input type="text" id="full-name" name="fullName" autocomplete="off" aria-describedby="full-name-error">
+          <span class="error-text" id="full-name-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="off" aria-describedby="email-error">
+          <span class="error-text" id="email-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="age">Age (16 to 65)</label>
+          <input type="text" id="age" name="age" inputmode="numeric" autocomplete="off" aria-describedby="age-error">
+          <span class="error-text" id="age-error" role="alert"></span>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Trip details</legend>
+
+        <div class="field">
+          <label for="preferred-date">Preferred travel date</label>
+          <input type="date" id="preferred-date" name="preferredDate" aria-describedby="preferred-date-error">
+          <span class="error-text" id="preferred-date-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="project-type">Tour type</label>
+          <select id="project-type" name="projectType" aria-describedby="project-type-error">
+            <option value="">-- Select a tour type --</option>
+            <option value="Northern Areas">Northern Areas</option>
+            <option value="Day trip">Day trip</option>
+            <option value="International">International</option>
+            <option value="Honeymoon package">Honeymoon package</option>
+            <option value="Custom group tour">Custom group tour</option>
+          </select>
+          <span class="error-text" id="project-type-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <fieldset>
+            <legend>Preferred contact method</legend>
+            <div class="choice">
+              <input type="radio" id="contact-email" name="contactMethod" value="Email" checked>
+              <label for="contact-email">Email</label>
+            </div>
+            <div class="choice">
+              <input type="radio" id="contact-phone" name="contactMethod" value="Phone call">
+              <label for="contact-phone">Phone call</label>
+            </div>
+            <div class="choice">
+              <input type="radio" id="contact-chat" name="contactMethod" value="Chat message">
+              <label for="contact-chat">Chat message</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="field">
+          <fieldset aria-describedby="extras-error">
+            <legend>Extras (choose at least one)</legend>
+            <div class="choice">
+              <input type="checkbox" id="extra-design" name="extraDesign" value="Hotel upgrade">
+              <label for="extra-design">Hotel upgrade</label>
+            </div>
+            <div class="choice">
+              <input type="checkbox" id="extra-hosting" name="extraHosting" value="Airport pickup">
+              <label for="extra-hosting">Airport pickup</label>
+            </div>
+            <div class="choice">
+              <input type="checkbox" id="extra-support" name="extraSupport" value="Travel insurance">
+              <label for="extra-support">Travel insurance</label>
+            </div>
+            <span class="error-text" id="extras-error" role="alert"></span>
+          </fieldset>
+        </div>
+
+        <div class="field">
+          <label for="comments">Comments (optional, max 200 characters)</label>
+          <textarea id="comments" name="comments" aria-describedby="comments-error comments-count"></textarea>
+          <span class="char-count" id="comments-count">0 / 200</span>
+          <span class="error-text" id="comments-error" role="alert"></span>
+        </div>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit">Submit inquiry</button>
+        <button type="reset" class="secondary">Reset</button>
+      </div>
+    </form>
+
+    <section class="card summary hidden" id="confirmation" aria-labelledby="confirmation-heading">
+      <h2 id="confirmation-heading">Inquiry received</h2>
+      <p id="confirmation-intro"></p>
+      <dl id="confirmation-list"></dl>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Safar Travel Agency - sample project for Web Technologies, Assignment 3.</div>
+  </footer>
+
+  <script src="registration.js"></script>
+</body>
+</html>

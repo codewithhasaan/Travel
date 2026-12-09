@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safar Travel Agency - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <span class="brand">Safar Travel Agency</span>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="planner.html">Trip Planner</a></li>
+          <li><a href="registration.html">Booking Inquiry</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="intro-heading">
+      <h1 id="intro-heading">Plan your trip and get an instant quotation</h1>
+      <p>
+        Browse our tours, build a trip plan, see a calculated quotation, check it against your
+        budget and then send a booking inquiry.
+      </p>
+      <p>
+        A group discount applies when your plan has at least three different tours, and a small
+        service charge is added once to every plan.
+      </p>
+      <div class="hero-actions">
+      <a class="button-link" href="planner.html">Start planning</a>
+      <!-- Inline event handler (the only one in the project) -->
+      <button type="button" onclick="alert('Welcome to Safar Travel Agency! Open the Trip Planner to build your quotation.')">
+        Show welcome message
+      </button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="how-heading">
+      <h2 id="how-heading">How it works</h2>
+      <ol class="steps">
+        <li><span class="step-no">1</span><strong>Choose tours</strong>Search or filter the catalogue and add tours with the number of travellers.</li>
+        <li><span class="step-no">2</span><strong>See your quotation</strong>Subtotal, group discount, service charge and final total update instantly.</li>
+        <li><span class="step-no">3</span><strong>Check and enquire</strong>Compare with your budget, then send a booking inquiry.</li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Tours at a glance</h2>
+      <dl class="stats">
+        <div class="stat">
+          <dt>Available tours</dt>
+          <dd id="stat-count">Loading...</dd>
+        </div>
+        <div class="stat">
+          <dt>Lowest price</dt>
+          <dd id="stat-lowest">Loading...</dd>
+        </div>
+        <div class="stat">
+          <dt>Highest price</dt>
+          <dd id="stat-highest">Loading...</dd>
+        </div>
+      </dl>
+      <p class="muted" id="summary-note">These figures are calculated from the service data when the page loads.</p>
+    </section>
+
+    <section class="notice" aria-labelledby="js-heading">
+      <h2 id="js-heading">JavaScript is required</h2>
+      <p>
+        The planner and the inquiry form need JavaScript to work. If scripting is unavailable or
+        disabled in your browser, please contact us directly at bookings@example.com
+        (sample address) and we will prepare the quotation manually.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Safar Travel Agency - sample project for Web Technologies, Assignment 3 (sample travel agency, not a real business).</div>
+  </footer>
+
+  <!-- data.js must load before the embedded script that reads "services" -->
+  <script src="data.js"></script>
+  <!-- Embedded JavaScript: summary calculations -->
+  <script>
+    "use strict";
+
+    // Returns the record count, lowest price and highest price of a list of records.
+    function summarizeServices(list) {
+      let lowest = list[0].price;
+      let highest = list[0].price;
+      for (let i = 1; i < list.length; i++) {
+        if (list[i].price < lowest) {
+          lowest = list[i].price;
+        }
+        if (list[i].price > highest) {
+          highest = list[i].price;
+        }
+      }
+      return { count: list.length, lowest: lowest, highest: highest };
+    }
+
+    function formatMoney(amount) {
+      return "PKR " + amount.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    const summary = summarizeServices(services);
+    document.getElementById("stat-count").textContent = String(summary.count);
+    document.getElementById("stat-lowest").textContent = formatMoney(summary.lowest);
+    document.getElementById("stat-highest").textContent = formatMoney(summary.highest);
+    console.log("Home summary: " + summary.count + " services, lowest " + summary.lowest + ", highest " + summary.highest);
+  </script>
+</body>
+</html>
